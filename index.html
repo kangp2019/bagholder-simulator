@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>接盘侠模拟器 · Bagholder Simulator</title>
+  <meta name="description" content="你是一个美股散户，随机空降到历史上某一年入场。看你能在真实行情里活几年。">
+  <meta property="og:title" content="接盘侠模拟器 · Bagholder Simulator">
+  <meta property="og:description" content="你能在GME逼空、LUNA归零、四次熔断里活下来吗？">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- 标题页 -->
+    <section class="screen" id="scr-title">
+      <div class="logo-emoji">🥡</div>
+      <h1>接盘侠模拟器</h1>
+      <div class="subtitle">
+        BAGHOLDER SIMULATOR<br>
+        你是一个美股散户，随机空降到历史上某一年。<br>
+        <b>看你能在真实行情里活几年。</b>
+      </div>
+      <div class="title-btns">
+        <button class="big-btn primary" id="btn-daily">📅 每日挑战 <span id="daily-no">#1</span></button>
+        <button class="big-btn" id="btn-free">🎲 自由模式</button>
+      </div>
+      <div class="disclaimer">This is satire, not financial advice. 本游戏纯属玩梗，不构成投资建议。</div>
+    </section>
+
+    <!-- 天赋选择 -->
+    <section class="screen" id="scr-talents">
+      <h2>🎁 抽到6个天赋，选3个带走</h2>
+      <div id="talent-mode"></div>
+      <div id="talent-grid"></div>
+      <button id="btn-start" disabled>选择天赋 (0/3)</button>
+    </section>
+
+    <!-- 游戏主界面 -->
+    <section class="screen" id="scr-run">
+      <div id="hud">
+        <div class="hud-item"><span class="hud-label">日期</span><b id="hud-date">--</b></div>
+        <div class="hud-item"><span class="hud-label">现金</span><b id="hud-cash">--</b></div>
+        <div class="hud-item"><span class="hud-label">持仓</span><b id="hud-pos">--</b></div>
+        <div class="hud-item"><span class="hud-label">净资产</span><b id="hud-net">--</b></div>
+        <div class="hud-item"><span class="hud-label">心态</span><b id="hud-mood">--</b></div>
+      </div>
+      <div id="log"></div>
+      <div id="event-card" class="hidden">
+        <div class="ev-head">
+          <span id="ev-emoji"></span>
+          <span id="ev-title"></span>
+        </div>
+        <div id="ev-text"></div>
+        <div id="ev-hint"></div>
+        <div id="ev-choices"></div>
+      </div>
+    </section>
+
+    <!-- 结局页 -->
+    <section class="screen" id="scr-end">
+      <div id="end-emoji"></div>
+      <div id="end-title"></div>
+      <div><span id="end-rarity" class="rarity"></span></div>
+      <div id="end-title-en"></div>
+      <div id="end-cause"></div>
+      <div id="end-stats"></div>
+      <div id="end-notable"></div>
+      <canvas id="end-curve"></canvas>
+      <div id="end-pct"></div>
+      <div class="end-btns">
+        <button class="big-btn primary" id="btn-again">🔄 再来一局</button>
+        <button class="big-btn" id="btn-share">📤 生成战报卡片</button>
+        <button class="big-btn" id="btn-home">🏠 回到首页</button>
+      </div>
+    </section>
+
+    <!-- 仓位选择弹窗 -->
+    <div class="modal hidden" id="modal-size">
+      <div class="modal-body">
+        <h3>💸 上多少？</h3>
+        <div id="size-options"></div>
+      </div>
+    </div>
+
+    <!-- 战报卡片弹窗 -->
+    <div class="modal hidden" id="modal-share">
+      <div class="modal-body">
+        <h3>📤 你的战报</h3>
+        <canvas id="share-canvas"></canvas>
+        <div class="share-btns">
+          <button class="big-btn primary" id="btn-download">下载图片</button>
+          <button class="big-btn" id="btn-copytext">复制战报文案</button>
+          <button class="big-btn" id="btn-closeshare">关闭</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
